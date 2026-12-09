@@ -9,13 +9,18 @@ on:
         description: 'Môi trường deploy'
         required: true
         default: 'staging'
-
 jobs:
-  deploy:
+  # Stage 1 và Stage 2 sẽ kích hoạt cùng lúc
+  stage-1-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Kiểm tra biến
-        run: |
-          # Nếu chạy bằng push/PR thì inputs.environment sẽ rỗng và tự lấy 'staging'
-          ENV_TARGET="${{ github.event.inputs.environment || 'staging' }}"
-          echo "Đang chạy trên môi trường: $ENV_TARGET"
+      - uses: actions/checkout@v4
+      - name: Chạy Unit Test
+        run: echo "Đang chạy test..."
+
+  stage-2-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kiểm tra code style
+        run: echo "Đang chạy lint..."
