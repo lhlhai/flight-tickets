@@ -1,0 +1,21 @@
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Môi trường deploy'
+        required: true
+        default: 'staging'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kiểm tra biến
+        run: |
+          # Nếu chạy bằng push/PR thì inputs.environment sẽ rỗng và tự lấy 'staging'
+          ENV_TARGET="${{ github.event.inputs.environment || 'staging' }}"
+          echo "Đang chạy trên môi trường: $ENV_TARGET"
